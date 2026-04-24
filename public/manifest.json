@@ -1,0 +1,37 @@
+{
+  "name": "ResQNet — Emergency Intelligence",
+  "short_name": "ResQNet",
+  "description": "AI-Powered Emergency Response Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020817",
+  "theme_color": "#00D4FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "shortcuts": [
+    {
+      "name": "SOS Alert",
+      "url": "/sos",
+      "description": "Send emergency SOS signal"
+    },
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "description": "View emergency dashboard"
+    }
+  ]
+}

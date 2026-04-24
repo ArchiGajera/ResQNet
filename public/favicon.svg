@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#00D4FF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="64" height="64" rx="14" fill="#020817"/>
+  <!-- Glow -->
+  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+  <!-- Shield shape -->
+  <path d="M32 8 L52 16 L52 32 C52 44 42 54 32 58 C22 54 12 44 12 32 L12 16 Z"
+        fill="url(#bg)" opacity="0.9"/>
+  <!-- Inner shield highlight -->
+  <path d="M32 13 L47 19.5 L47 32 C47 41.5 39.5 49.5 32 53 C24.5 49.5 17 41.5 17 32 L17 19.5 Z"
+        fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <!-- Cross / plus symbol -->
+  <rect x="28.5" y="22" width="7" height="20" rx="2" fill="white" opacity="0.95"/>
+  <rect x="22"   y="28.5" width="20" height="7" rx="2" fill="white" opacity="0.95"/>
+</svg>

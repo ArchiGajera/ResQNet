@@ -1,0 +1,857 @@
+/* ── Fonts: preconnect for speed, graceful fallback if network unavailable ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ─────────────────────────────────────────────── */
+
+/* ── CSS Variables / ShadCN Dark Theme ──────────────────────── */
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 217 32% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 15%;
+    --input: 217 32% 15%;
+    --ring: 212 97% 50%;
+    --radius: 0.75rem;
+
+    /* ResQNet Custom */
+    --font-orbitron: 'Orbitron', monospace;
+    --font-sora: 'Sora', sans-serif;
+    --font-jetbrains: 'JetBrains Mono', monospace;
+
+    --cyber-blue: #00D4FF;
+    --cyber-cyan: #06FFF5;
+    --cyber-green: #00FF88;
+    --emergency-red: #DC2626;
+    --navy-900: #0F172A;
+    --navy-950: #020817;
+
+    --cursor-size: 12px;
+    --cursor-follower-size: 40px;
+
+    /* Font stacks with system fallbacks (works even if Google Fonts blocked) */
+    --font-orbitron: 'Orbitron', 'Courier New', monospace;
+    --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-jetbrains: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  }
+}
+
+/* ── Base Styles ───────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sora), sans-serif;
+    background-color: #020817;
+    overflow-x: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 2 L20 10 L12 12 L10 20 Z" fill="rgba(6,182,212,0.5)" stroke="%2306b6d4" stroke-width="1.5" stroke-linejoin="round"/></svg>'), auto;
+  }
+
+  a, button, [role="button"], label, select {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="none" stroke="%2300D4FF" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="16" cy="16" r="2" fill="%23ef4444"/><line x1="16" y1="2" x2="16" y2="6" stroke="%2300D4FF" stroke-width="1.5"/><line x1="16" y1="26" x2="16" y2="30" stroke="%2300D4FF" stroke-width="1.5"/><line x1="2" y1="16" x2="6" y2="16" stroke="%2300D4FF" stroke-width="1.5"/><line x1="26" y1="16" x2="30" y2="16" stroke="%2300D4FF" stroke-width="1.5"/></svg>') 16 16, pointer !important;
+  }
+
+  /* Re-enable cursor on inputs */
+  input,
+  textarea,
+  select,
+  [contenteditable] {
+    cursor: text;
+  }
+
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0F172A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.6);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(0, 212, 255, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* ── Custom Cursor ─────────────────────────────────────────── */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--cyber-blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  margin-left: calc(var(--cursor-size) / -2);
+  margin-top: calc(var(--cursor-size) / -2);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  box-shadow: 0 0 10px var(--cyber-blue), 0 0 20px rgba(0, 212, 255, 0.5);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+#cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-follower-size);
+  height: var(--cursor-follower-size);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  margin-left: calc(var(--cursor-follower-size) / -2);
+  margin-top: calc(var(--cursor-follower-size) / -2);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+
+#cursor.cursor-hover {
+  width: 6px;
+  height: 6px;
+  background: var(--emergency-red);
+  box-shadow: 0 0 15px var(--emergency-red);
+}
+
+#cursor-follower.cursor-hover {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.05);
+}
+
+/* ── Utility Classes ───────────────────────────────────────── */
+@layer components {
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-navy {
+    background: rgba(15, 23, 42, 0.7);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+  }
+
+  /* Neon Borders */
+  .border-cyber {
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1), inset 0 0 10px rgba(0, 212, 255, 0.05);
+  }
+
+  .border-emergency {
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.15), inset 0 0 10px rgba(220, 38, 38, 0.05);
+  }
+
+  .border-green {
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+  }
+
+  /* Glow Text */
+  .text-glow-cyber {
+    color: var(--cyber-blue);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8), 0 0 30px rgba(0, 212, 255, 0.4);
+  }
+
+  .text-glow-red {
+    color: #ff4444;
+    text-shadow: 0 0 10px rgba(255, 68, 68, 0.8), 0 0 30px rgba(255, 68, 68, 0.4);
+  }
+
+  .text-glow-green {
+    color: var(--cyber-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+  }
+
+  /* Gradient Text */
+  .gradient-text-cyber {
+    background: linear-gradient(135deg, #00D4FF, #06FFF5, #00FF88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-emergency {
+    background: linear-gradient(135deg, #ff4444, #DC2626, #ff8800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-white {
+    background: linear-gradient(135deg, #ffffff, #a0b0cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Cards */
+  .card-cyber {
+    @apply glass rounded-2xl p-6;
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .card-cyber:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .card-emergency {
+    @apply glass rounded-2xl p-6;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .card-emergency:hover {
+    border-color: rgba(220, 38, 38, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(220, 38, 38, 0.15);
+    transform: translateY(-4px);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply relative overflow-hidden px-8 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #DC2626, #b91c1c);
+    border: 1px solid rgba(220, 38, 38, 0.5);
+    box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 40px rgba(220, 38, 38, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-cyber {
+    @apply relative overflow-hidden px-8 py-3 rounded-xl font-semibold transition-all duration-300;
+    background: transparent;
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    color: var(--cyber-blue);
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+  }
+
+  .btn-cyber:hover {
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 8px 40px rgba(0, 212, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Input fields */
+  .input-cyber {
+    @apply w-full px-4 py-3 rounded-xl bg-transparent text-white placeholder-white/30 transition-all duration-300 outline-none;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+  }
+
+  .input-cyber:focus {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+
+  /* Section backgrounds */
+  .section-bg {
+    background: linear-gradient(180deg, #020817 0%, #0F172A 50%, #020817 100%);
+  }
+
+  /* Radar ring */
+  .radar-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    animation: pulse-ring 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  /* Status indicators */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .status-dot.active {
+    background: var(--cyber-green);
+    box-shadow: 0 0 8px var(--cyber-green);
+  }
+
+  .status-dot.warning {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+  }
+
+  .status-dot.critical {
+    background: var(--emergency-red);
+    box-shadow: 0 0 8px var(--emergency-red);
+    animation: glow-pulse 1s infinite;
+  }
+
+  .status-dot.offline {
+    background: #64748b;
+  }
+
+  /* Tech font */
+  .font-orbitron {
+    font-family: var(--font-orbitron);
+  }
+
+  .font-mono-cyber {
+    font-family: var(--font-jetbrains);
+  }
+
+  /* Shine sweep effect */
+  .shine-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine-sweep::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: none;
+  }
+
+  .shine-sweep:hover::after {
+    left: 125%;
+    transition: left 0.6s ease;
+  }
+
+  /* Animated underline */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--cyber-blue);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 6px var(--cyber-blue);
+  }
+
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Command center grid */
+  .tactical-grid {
+    background-image: var(--tw-gradient-radial),
+      linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
+  }
+
+  /* Ticker */
+  .ticker-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.03) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  /* Threat level bar */
+  .threat-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .threat-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000;
+  }
+
+  /* Custom Scrollbar Utility */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.4);
+    border-radius: 10px;
+  }
+
+  .tactical-circuit-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(14,165,233,0.5) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  .hexagon-pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-opacity='0.4' fill='%23ffffff' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-size: 60px 64px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.5);
+  }
+
+  /* Auth page elements */
+  .auth-input {
+    @apply w-full px-4 py-3 rounded-xl text-white text-sm outline-none placeholder-white/20 transition-all;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .auth-input:focus {
+    border-color: rgba(124, 58, 237, 0.5);
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.1);
+  }
+
+  .auth-card {
+    @apply rounded-3xl p-8 border border-white/[0.08];
+    background: rgba(15, 23, 42, 0.8);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .auth-logo-purple {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center;
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+  }
+
+  .auth-logo-blue {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.4);
+  }
+
+  .auth-submit-purple {
+    @apply w-full py-3.5 rounded-xl font-semibold text-white text-sm disabled:opacity-60 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+  }
+
+  .auth-submit-blue {
+    @apply w-full py-3.5 rounded-xl font-semibold text-white text-sm disabled:opacity-60 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 8px 30px rgba(14, 165, 233, 0.35);
+  }
+
+  .auth-divider {
+    @apply flex-1 h-px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .auth-social-btn {
+    @apply flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium text-white/70 hover:text-white transition-all disabled:opacity-50;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .auth-checkbox {
+    @apply w-4 h-4 mt-0.5 rounded border flex-shrink-0 flex items-center justify-center transition-all;
+  }
+
+  .auth-checkbox[data-checked="true"] {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+
+  .auth-checkbox[data-checked="false"] {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ── Page Transitions ──────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+
+/* ── Leaflet Map Override ──────────────────────────────────── */
+.leaflet-container {
+  background: #0a0f1c !important;
+  font-family: var(--font-sora) !important;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.6) saturate(0.5) hue-rotate(180deg);
+}
+
+.leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(0, 212, 255, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2) !important;
+  color: white !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95) !important;
+}
+
+/* ── Recharts Override ─────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+}
+
+.recharts-text {
+  fill: rgba(255, 255, 255, 0.4) !important;
+  font-family: var(--font-jetbrains) !important;
+  font-size: 11px !important;
+}
+
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+}
+
+/* ── Framer Motion fix ─────────────────────────────────────── */
+[data-framer-component-type] {
+  transform-origin: center center;
+}
+
+/* ── Conical gradient polyfill fallback ───────────────────── */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ── Remove default browser focus rings (custom handled) ──── */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid rgba(0, 212, 255, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ── Smooth font rendering ─────────────────────────────────── */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Hide Leaflet default icons (we use custom) ────────────── */
+.leaflet-default-icon-path {
+  display: none;
+}
+
+/* ── Framer Motion AnimatePresence exit fix ────────────────── */
+.motion-exit {
+  pointer-events: none;
+}
+
+/* ── Leaflet Custom Popup Skin ─────────────────────────────────── */
+.resqnet-popup .leaflet-popup-content-wrapper {
+  background: rgba(10, 15, 28, 0.97) !important;
+  border: 1px solid rgba(0, 212, 255, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 212, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  padding: 0 !important;
+}
+
+.resqnet-popup .leaflet-popup-content {
+  margin: 14px 16px !important;
+  line-height: 1.5 !important;
+}
+
+.resqnet-popup .leaflet-popup-tip-container {
+  display: none !important;
+}
+
+.resqnet-popup .leaflet-popup-close-button {
+  color: rgba(255, 255, 255, 0.3) !important;
+  font-size: 18px !important;
+  top: 8px !important;
+  right: 10px !important;
+}
+
+.resqnet-popup .leaflet-popup-close-button:hover {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ── Leaflet Map Dark Tile Blend ───────────────────────────────── */
+.leaflet-container {
+  background: #0a0f1c !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(10, 15, 28, 0.9) !important;
+  color: rgba(0, 212, 255, 0.8) !important;
+  border-color: rgba(0, 212, 255, 0.15) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  color: #00D4FF !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 15, 28, 0.7) !important;
+  color: rgba(255, 255, 255, 0.2) !important;
+  font-size: 9px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(0, 212, 255, 0.4) !important;
+}
+
+/* ── Light Mode Overrides ─────────────────────────────────────── */
+:root {
+  --card-bg: #0a0f1c;
+  --border-color: rgba(0, 212, 255, 0.2);
+  --text-muted: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] {
+  --background:  210 40% 98%;
+  --foreground:  222 47% 10%;
+  --card:        0 0% 100%;
+  --border:      217 32% 88%;
+  --muted:       217 32% 92%;
+  --muted-foreground: 215 20% 40%;
+  --card-bg:     #f8fafc;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --text-muted:  rgba(15, 23, 42, 0.5);
+}
+
+[data-theme="light"] body {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-theme="light"] .glass,
+[data-theme="light"] .glass-navy,
+[data-theme="light"] .glass-dark {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Fix escaped character for Tailwind hex classes */
+[data-theme="light"] .bg-\[\#020817\],
+[data-theme="light"] .bg-\[\#0a0f1c\],
+[data-theme="light"] .bg-\[\#020817\]\/80 {
+  background: #f1f5f9 !important;
+}
+
+[data-theme="light"] nav,
+[data-theme="light"] aside,
+[data-theme="light"] header {
+  background: rgba(240, 245, 255, 0.92) !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .text-white\/50,
+[data-theme="light"] .text-white\/40,
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/70 {
+  color: rgba(15, 23, 42, 0.6) !important;
+}
+
+[data-theme="light"] .text-white\/30,
+[data-theme="light"] .text-white\/25,
+[data-theme="light"] .text-white\/20 {
+  color: rgba(15, 23, 42, 0.35) !important;
+}
+
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/8,
+[data-theme="light"] .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .bg-white\/3,
+[data-theme="light"] .bg-white\/5 {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+.CommandCenter_Grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+[data-theme="light"] #cursor {
+  background: #0f172a;
+  box-shadow: 0 0 10px rgba(15, 23, 42, 0.4);
+}
+
+[data-theme="light"] #cursor-follower {
+  border-color: rgba(15, 23, 42, 0.3);
+}
+
+/* ── Map Height Fix ───────────────────────────────────────────── */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px;
+  z-index: 1;
+}
+
+/* Make sure map fills its parent */
+[data-theme="light"] .leaflet-tile-pane {
+  filter: brightness(0.85) saturate(0.7);
+}
+
+/* ── Page scroll wrapper (non-map pages) ───────────────────── */
+.page-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Leaflet MUST fill its container ───────────────────────── */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  background: #0a0f1c !important;
+}
+
+/* ── Leaflet popup dark theme ───────────────────────────────── */
+.resqnet-popup .leaflet-popup-content-wrapper {
+  background: rgba(8, 14, 28, 0.97) !important;
+  border: 1px solid rgba(0, 212, 255, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 212, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  padding: 0 !important;
+}
+
+.resqnet-popup .leaflet-popup-content {
+  margin: 14px 16px !important;
+}
+
+.resqnet-popup .leaflet-popup-tip-container {
+  display: none !important;
+}
+
+.resqnet-popup .leaflet-popup-close-button {
+  color: rgba(255, 255, 255, 0.3) !important;
+  font-size: 18px !important;
+  top: 6px !important;
+  right: 8px !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(10, 15, 28, 0.95) !important;
+  color: rgba(0, 212, 255, 0.8) !important;
+  border-color: rgba(0, 212, 255, 0.15) !important;
+  line-height: 26px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(0, 212, 255, 0.12) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 14, 28, 0.75) !important;
+  color: rgba(255, 255, 255, 0.2) !important;
+  font-size: 9px !important;
+}
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+  main { background: white !important; color: black !important; padding: 0 !important; }
+}
