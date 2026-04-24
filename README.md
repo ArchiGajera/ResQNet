@@ -2,13 +2,6 @@
 
 ## Real-Time Disaster Response · AI Decision Support · Smart Command Center
 
-![ResQNet Banner](https://img.shields.io/badge/Status-Live-success?style=for-the-badge&logo=statuspage)
-![Next.js](https://img.shields.io/badge/Next.js_14-black?style=for-the-badge&logo=next.js)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Gemini AI](https://img.shields.io/badge/Gemini_AI-8E75C2?style=for-the-badge&logo=google-gemini&logoColor=white)
-
----
-
 ## 🌍 Overview
 
 **ResQNet** is an advanced AI-powered disaster management and emergency response platform designed to provide fast, intelligent, and coordinated responses during critical situations such as fires, floods, and accidents.
